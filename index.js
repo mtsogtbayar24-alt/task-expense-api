@@ -2,11 +2,13 @@ const express = require('express')
 const pool = require('./db');
 const auth = require('./middleware/auth');
 const authRoutes = require('./auth');
+const taskRoutes = require('./tasks');
 const app = express();
 app.use(express.json());
 app.get('/health', (req, res) => res.json({status: 'ok'}));
 
 app.use('/auth', authRoutes);
+app.use('/tasks', taskRoutes);
 
 
 
